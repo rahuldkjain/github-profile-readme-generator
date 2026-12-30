@@ -443,8 +443,8 @@ export function generateMarkdown(options: GenerateMarkdownOptions): string {
 
   // GitHub Stats
   if (profile.githubStats && social.github) {
-    markdown += `<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=${social.github}&show_icons=true&locale=en&layout=compact" alt="${social.github}" /></p>\n\n`;
-    markdown += `<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=${social.github}&show_icons=true&locale=en" alt="${social.github}" /></p>\n\n`;
+    markdown += `<p><img align="left" src="https://github-readme-stats-fast.vercel.app/api/top-langs?username=${social.github}&show_icons=true&locale=en&layout=compact" alt="${social.github}" /></p>\n\n`;
+    markdown += `<p>&nbsp;<img align="center" src="https://github-readme-stats-fast.vercel.app/api?username=${social.github}&show_icons=true&locale=en" alt="${social.github}" /></p>\n\n`;
   }
 
   // Streak Stats
