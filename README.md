@@ -70,6 +70,8 @@ Just fill in the details such as `Name`, `Tagline`, `Dev Platforms Username`, `C
 
 - **Uniform Social Icons**
 
+- **Generated README Language** (English or Simplified Chinese)
+
 - **Visitors Counter Badge**
 
 - **GitHub Profile Stats Card**

@@ -145,6 +145,23 @@ export function BasicInfoSection({
         />
       </div>
 
+      <div className="max-w-md">
+        <label htmlFor="readmeLanguage" className="text-foreground block text-sm font-medium">
+          Generated README language
+        </label>
+        <select
+          {...register('readmeLanguage')}
+          id="readmeLanguage"
+          className="border-input bg-background text-foreground focus:ring-ring mt-2 w-full rounded-lg border px-4 py-2 focus:ring-2 focus:outline-none"
+        >
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+        </select>
+        <p className="text-muted-foreground mt-2 text-sm">
+          Changes generated section labels. The text you enter stays as written.
+        </p>
+      </div>
+
       {/* Additional Fields - Collapsible on mobile */}
       {isMobile ? (
         <div className="space-y-3">

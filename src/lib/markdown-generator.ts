@@ -4,7 +4,6 @@ import type {
   SocialFormData,
   SupportFormData,
 } from './validations';
-import { DEFAULT_PREFIX } from '@/constants/defaults';
 
 interface GenerateMarkdownOptions {
   profile: Partial<ProfileFormData>;
@@ -63,6 +62,41 @@ const socialIcons: Record<string, string> = {
   geeks_for_geeks: 'geeks-for-geeks.svg',
   discord: 'discord.svg',
 };
+
+const readmeLabels = {
+  en: {
+    title: "Hi 👋, I'm",
+    currentWork: "🔭 I'm currently working on",
+    currentLearn: "🌱 I'm currently learning",
+    collaborateOn: "👯 I'm looking to collaborate on",
+    helpWith: "🤝 I'm looking for help with",
+    ama: '💬 Ask me about',
+    contact: '📫 How to reach me',
+    resume: '📄 Know about my experiences',
+    funFact: '⚡ Fun fact',
+    portfolio: '👨‍💻 All of my projects are available at',
+    blog: '📝 I regularly write articles on',
+    connect: 'Connect with me:',
+    skills: 'Languages and Tools:',
+    support: 'Support:',
+  },
+  'zh-CN': {
+    title: '你好 👋，我是',
+    currentWork: '🔭 我目前正在做',
+    currentLearn: '🌱 我目前正在学习',
+    collaborateOn: '👯 我希望合作的方向',
+    helpWith: '🤝 我正在寻求帮助的主题',
+    ama: '💬 欢迎和我交流',
+    contact: '📫 联系我',
+    resume: '📄 了解我的经历',
+    funFact: '⚡ 关于我的一件趣事',
+    portfolio: '👨‍💻 我的项目集',
+    blog: '📝 我经常在这里写文章',
+    connect: '联系我',
+    skills: '语言与工具',
+    support: '支持我',
+  },
+} as const;
 
 // Generate skill icon URL - uses skillicons.dev for consistent dark mode support
 export function getSkillIconUrl(skill: string): string {
@@ -324,11 +358,12 @@ export function getSkillIconUrl(skill: string): string {
 
 export function generateMarkdown(options: GenerateMarkdownOptions): string {
   const { profile, links, social, support, skills } = options;
+  const labels = readmeLabels[profile.readmeLanguage ?? 'en'];
   let markdown = '';
 
   // Title and Subtitle
   if (profile.title) {
-    markdown += `# ${DEFAULT_PREFIX.title} ${profile.title}\n\n`;
+    markdown += `# ${labels.title} ${profile.title}\n\n`;
   }
 
   if (profile.subtitle) {
@@ -355,25 +390,25 @@ export function generateMarkdown(options: GenerateMarkdownOptions): string {
     {
       key: 'currentWork',
       value: profile.currentWork,
-      prefix: DEFAULT_PREFIX.currentWork,
+      prefix: labels.currentWork,
       link: links.currentWork,
     },
-    { key: 'currentLearn', value: profile.currentLearn, prefix: DEFAULT_PREFIX.currentLearn },
+    { key: 'currentLearn', value: profile.currentLearn, prefix: labels.currentLearn },
     {
       key: 'collaborateOn',
       value: profile.collaborateOn,
-      prefix: DEFAULT_PREFIX.collaborateOn,
+      prefix: labels.collaborateOn,
       link: links.collaborateOn,
     },
     {
       key: 'helpWith',
       value: profile.helpWith,
-      prefix: DEFAULT_PREFIX.helpWith,
+      prefix: labels.helpWith,
       link: links.helpWith,
     },
-    { key: 'ama', value: profile.ama, prefix: DEFAULT_PREFIX.ama },
-    { key: 'contact', value: profile.contact, prefix: DEFAULT_PREFIX.contact },
-    { key: 'funFact', value: profile.funFact, prefix: DEFAULT_PREFIX.funFact },
+    { key: 'ama', value: profile.ama, prefix: labels.ama },
+    { key: 'contact', value: profile.contact, prefix: labels.contact },
+    { key: 'funFact', value: profile.funFact, prefix: labels.funFact },
   ];
 
   aboutSections.forEach(({ value, prefix, link }) => {
@@ -388,17 +423,17 @@ export function generateMarkdown(options: GenerateMarkdownOptions): string {
 
   // Portfolio
   if (links.portfolio) {
-    markdown += `- ${DEFAULT_PREFIX.portfolio} **[${links.portfolio}](${links.portfolio})**\n\n`;
+    markdown += `- ${labels.portfolio} **[${links.portfolio}](${links.portfolio})**\n\n`;
   }
 
   // Blog
   if (links.blog) {
-    markdown += `- ${DEFAULT_PREFIX.blog} **[${links.blog}](${links.blog})**\n\n`;
+    markdown += `- ${labels.blog} **[${links.blog}](${links.blog})**\n\n`;
   }
 
   // Resume
   if (links.resume) {
-    markdown += `- ${DEFAULT_PREFIX.resume} **[${links.resume}](${links.resume})**\n\n`;
+    markdown += `- ${labels.resume} **[${links.resume}](${links.resume})**\n\n`;
   }
 
   // Social Connect
@@ -407,7 +442,7 @@ export function generateMarkdown(options: GenerateMarkdownOptions): string {
       key !== 'twitterBadge' && value && typeof value === 'string' && value.trim() !== ''
   );
   if (socialLinks.length > 0) {
-    markdown += `<h3 align="left">Connect with me:</h3>\n`;
+    markdown += `<h3 align="left">${labels.connect}</h3>\n`;
     markdown += `<p align="left">\n`;
 
     socialLinks.forEach(([platform, username]) => {
@@ -424,7 +459,7 @@ export function generateMarkdown(options: GenerateMarkdownOptions): string {
   // Skills
   const selectedSkills = Object.entries(skills).filter(([_, selected]) => selected);
   if (selectedSkills.length > 0) {
-    markdown += `<h3 align="left">Languages and Tools:</h3>\n`;
+    markdown += `<h3 align="left">${labels.skills}</h3>\n`;
     markdown += `<p align="left">`;
 
     selectedSkills.forEach(([skill]) => {
@@ -437,7 +472,7 @@ export function generateMarkdown(options: GenerateMarkdownOptions): string {
 
   // Support
   if (support.buyMeACoffee) {
-    markdown += `<h3 align="left">Support:</h3>\n`;
+    markdown += `<h3 align="left">${labels.support}</h3>\n`;
     markdown += `<p><a href="https://www.buymeacoffee.com/${support.buyMeACoffee}"> <img align="left" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" width="210" alt="${support.buyMeACoffee}" /></a></p><br><br>\n\n`;
   }
 

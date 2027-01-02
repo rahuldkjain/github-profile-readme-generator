@@ -21,6 +21,7 @@ export const DEFAULT_PREFIX: ProfilePrefix = {
 };
 
 export const DEFAULT_DATA: ProfileData = {
+  readmeLanguage: 'en',
   title: '',
   subtitle: '',
   currentWork: '',
