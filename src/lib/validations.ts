@@ -3,6 +3,7 @@ import { z } from 'zod';
 // Profile validation schema
 export const profileSchema = z.object({
   // Basic Information
+  readmeLanguage: z.enum(['en', 'zh-CN']),
   title: z.string().min(1, 'Name is required').max(100, 'Name is too long'),
   subtitle: z.string().max(200, 'Subtitle is too long'),
 

@@ -38,6 +38,7 @@ export interface StreakStatsOptions {
 }
 
 export interface ProfileData {
+  readmeLanguage: 'en' | 'zh-CN';
   title: string;
   subtitle: string;
   currentWork: string;
